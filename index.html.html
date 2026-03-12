@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dolmarland – LamangKaSaDolmarLand</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #001f5b;
+    --blue-mid: #1a4a8a;
+    --blue-main: #1e5fa8;
+    --blue-light: #2d7dd2;
+    --blue-pale: #e8f2fc;
+    --green-dark: #1a6b3a;
+    --green-mid: #2e9952;
+    --green-light: #5ec47a;
+    --green-pale: #e6f7ec;
+    --white: #ffffff;
+    --off-white: #f4f9ff;
+    --sand: #ddeaf8;
+    --gold: #c9963c;
+    --gold-light: #e8b96a;
+    --text-dark: #0a1628;
+    --text-mid: #1e3a6e;
+    --text-light: #5a7aaa;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: var(--text-dark); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 999;
+    background: rgba(0,31,91,0.97); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 0 40px; display: flex; align-items: center; justify-content: space-between;
+    height: 68px; box-shadow: 0 2px 20px rgba(0,31,91,0.3);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: white; letter-spacing: 0.03em; }
+  .nav-logo span { color: var(--green-light); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; color: rgba(255,255,255,0.8); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.04em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green-light); }
+  .nav-cta { background: var(--green-mid); color: white; border: none; padding: 10px 22px; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: background 0.2s, transform 0.15s; letter-spacing: 0.04em; }
+  .nav-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+  #hero { min-height: 100vh; background: linear-gradient(135deg, #001238 0%, #0a2d6b 40%, #1a4a8a 100%); display: flex; align-items: center; padding: 100px 60px 60px; position: relative; overflow: hidden; }
+  .hero-banner-bg { position: absolute; inset: 0; z-index: 0; }
+  .hero-banner-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0.22; }
+  .hero-banner-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,18,56,0.85) 0%, rgba(10,45,107,0.75) 40%, rgba(26,74,138,0.65) 100%); }
+  .hero-bg-decor { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 700px 500px at 80% 30%, rgba(46,153,82,0.12), transparent), radial-gradient(ellipse 500px 400px at 10% 80%, rgba(45,125,210,0.15), transparent); }
+  .hero-leaf { position: absolute; right: -80px; top: -60px; width: 500px; height: 500px; border-radius: 50% 0 50% 0; background: linear-gradient(135deg, rgba(46,153,82,0.15), rgba(94,196,122,0.08)); transform: rotate(25deg); }
+  .hero-leaf2 { position: absolute; left: -100px; bottom: -80px; width: 400px; height: 400px; border-radius: 0 50% 0 50%; background: linear-gradient(135deg, rgba(45,125,210,0.12), rgba(46,153,82,0.08)); transform: rotate(-15deg); }
+  .hero-content { position: relative; z-index: 2; max-width: 620px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(94,196,122,0.15); border: 1px solid rgba(94,196,122,0.4); padding: 6px 14px; border-radius: 20px; margin-bottom: 28px; font-size: 0.78rem; font-weight: 600; color: var(--green-light); letter-spacing: 0.08em; text-transform: uppercase; animation: fadeUp 0.6s ease both; }
+  .hero-badge::before { content: '🏆'; font-size: 0.9rem; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.12; color: white; margin-bottom: 22px; animation: fadeUp 0.7s 0.1s ease both; }
+  .hero-title em { color: var(--green-light); font-style: normal; }
+  .hero-sub { font-size: 1.05rem; color: rgba(255,255,255,0.8); line-height: 1.7; max-width: 540px; margin-bottom: 36px; animation: fadeUp 0.7s 0.2s ease both; }
+  .hero-badges-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; animation: fadeUp 0.7s 0.3s ease both; }
+  .badge-pill { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 7px 14px; border-radius: 30px; font-size: 0.78rem; font-weight: 500; color: rgba(255,255,255,0.9); backdrop-filter: blur(4px); }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.7s 0.4s ease both; }
+  .btn-primary { background: var(--green-mid); color: white; border: none; padding: 14px 28px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.95rem; cursor: pointer; letter-spacing: 0.02em; transition: all 0.2s; box-shadow: 0 4px 18px rgba(46,153,82,0.4); }
+  .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); }
+  .btn-secondary { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.6); padding: 12px 26px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.95rem; cursor: pointer; letter-spacing: 0.02em; transition: all 0.2s; }
+  .btn-secondary:hover { background: white; color: var(--navy); transform: translateY(-2px); }
+
+  .hero-projects-preview { position: absolute; right: 60px; top: 50%; transform: translateY(-50%); display: flex; gap: 16px; z-index: 2; animation: fadeLeft 0.9s 0.3s ease both; }
+  .preview-card { width: 170px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); border-radius: 16px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,31,91,0.3); transition: transform 0.3s; }
+  .preview-card:hover { transform: translateY(-6px); }
+  .preview-card:nth-child(2) { margin-top: 30px; }
+  .preview-card:nth-child(3) { margin-top: 15px; }
+  .preview-img { width: 100%; height: 120px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+  .preview-img.bella { background: linear-gradient(135deg, #1a4a8a, #2d7dd2); }
+  .preview-img.north { background: linear-gradient(135deg, #1a6b3a, #5ec47a); }
+  .preview-img.legacia { background: linear-gradient(135deg, #0a2d6b, #2e9952); }
+  .preview-info { padding: 12px; }
+  .preview-name { font-family: 'Playfair Display', serif; font-size: 0.85rem; font-weight: 700; color: white; }
+  .preview-price { font-size: 0.72rem; color: var(--green-light); font-weight: 600; margin-top: 2px; }
+
+  section { padding: 90px 60px; }
+  .section-label { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-mid); margin-bottom: 14px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 800; color: var(--navy); line-height: 1.2; margin-bottom: 18px; }
+  .section-sub { font-size: 1rem; color: var(--text-light); max-width: 580px; line-height: 1.7; }
+
+  #about { background: var(--white); }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .about-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+  .about-circle { width: 340px; height: 340px; border-radius: 50%; background: linear-gradient(135deg, #1a4a8a, #2e9952); display: flex; align-items: center; justify-content: center; font-size: 5rem; box-shadow: 0 20px 60px rgba(0,31,91,0.25); position: relative; }
+  .about-circle::before { content: ''; position: absolute; inset: -16px; border-radius: 50%; border: 2px dashed var(--blue-light); opacity: 0.4; animation: spin 30s linear infinite; }
+  .about-badge-float { position: absolute; background: white; border-radius: 12px; padding: 12px 16px; box-shadow: 0 6px 24px rgba(0,31,91,0.15); font-size: 0.78rem; font-weight: 600; color: var(--navy); white-space: nowrap; }
+  .about-badge-float.f1 { top: 10px; right: -20px; }
+  .about-badge-float.f2 { bottom: 20px; left: -30px; }
+  .about-badge-float.f3 { top: 50%; right: -50px; transform: translateY(-50%); }
+  .about-badge-float .num { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green-mid); display: block; }
+  .about-highlights { display: flex; flex-direction: column; gap: 22px; margin: 32px 0; }
+  .highlight-item { display: flex; gap: 16px; align-items: flex-start; background: var(--off-white); border-radius: 12px; padding: 18px 20px; border-left: 4px solid var(--green-mid); transition: transform 0.2s, box-shadow 0.2s; }
+  .highlight-item:hover { transform: translateX(4px); box-shadow: 0 4px 16px rgba(0,31,91,0.1); }
+  .highlight-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+  .highlight-title { font-weight: 700; color: var(--navy); margin-bottom: 4px; font-size: 0.95rem; }
+  .highlight-text { font-size: 0.875rem; color: var(--text-light); line-height: 1.6; }
+  .awards-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .award-pill { background: var(--green-pale); color: var(--green-dark); border: 1px solid rgba(46,153,82,0.25); border-radius: 20px; padding: 3px 10px; font-size: 0.72rem; font-weight: 600; }
+
+  #projects { background: var(--off-white); }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 50px; max-width: 1200px; }
+  .project-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,31,91,0.1); transition: transform 0.3s, box-shadow 0.3s; display: flex; flex-direction: column; }
+  .project-card:hover { transform: translateY(-8px); box-shadow: 0 16px 48px rgba(0,31,91,0.18); }
+  .project-banner { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 4rem; position: relative; overflow: hidden; }
+  .project-banner.bella { background: linear-gradient(135deg, #0a2d6b 0%, #2d7dd2 100%); }
+  .project-banner.north { background: linear-gradient(135deg, #1a6b3a 0%, #5ec47a 100%); }
+  .project-banner.legacia { background: linear-gradient(135deg, #001238 0%, #1a4a8a 60%, #2e9952 100%); }
+  .project-banner-label { position: absolute; top: 16px; left: 16px; background: rgba(255,255,255,0.9); backdrop-filter: blur(6px); border-radius: 8px; padding: 5px 12px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--navy); text-transform: uppercase; }
+  .project-award-badge { position: absolute; top: 16px; right: 16px; background: var(--gold); color: white; border-radius: 8px; padding: 5px 10px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; display: flex; align-items: center; gap: 4px; }
+  .project-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .project-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .project-location { font-size: 0.8rem; color: var(--text-light); margin-bottom: 14px; display: flex; align-items: center; gap: 5px; }
+  .project-price-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .project-price { font-size: 1.1rem; font-weight: 700; color: var(--blue-main); }
+  .project-type { font-size: 0.72rem; background: var(--blue-pale); color: var(--text-mid); padding: 4px 10px; border-radius: 12px; font-weight: 500; }
+  .project-features { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; flex: 1; }
+  .project-features li { font-size: 0.83rem; color: var(--text-mid); display: flex; align-items: center; gap: 8px; }
+  .project-features li::before { content: '✓'; color: var(--green-mid); font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+  .project-btns { display: flex; gap: 10px; }
+  .btn-outline-sm { flex: 1; border: 1.5px solid var(--navy); background: transparent; color: var(--navy); padding: 9px 12px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: center; letter-spacing: 0.02em; }
+  .btn-outline-sm:hover { background: var(--navy); color: white; }
+  .btn-green-sm { flex: 1; background: var(--green-mid); color: white; border: none; padding: 9px 12px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: center; letter-spacing: 0.02em; }
+  .btn-green-sm:hover { background: var(--green-dark); }
+
+  #why { background: linear-gradient(135deg, #001238 0%, #0a2d6b 50%, #1a4a8a 100%); color: white; }
+  #why .section-label { color: var(--green-light); }
+  #why .section-title { color: white; }
+  #why .section-sub { color: rgba(255,255,255,0.65); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 50px; max-width: 1100px; }
+  .why-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 30px 24px; transition: background 0.3s, transform 0.3s; backdrop-filter: blur(6px); }
+  .why-card:hover { background: rgba(94,196,122,0.1); transform: translateY(-4px); border-color: rgba(94,196,122,0.3); }
+  .why-icon { font-size: 2.2rem; margin-bottom: 14px; }
+  .why-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: white; margin-bottom: 10px; }
+  .why-text { font-size: 0.875rem; color: rgba(255,255,255,0.65); line-height: 1.65; }
+  .why-ctas { display: flex; gap: 14px; margin-top: 50px; flex-wrap: wrap; }
+  .btn-white { background: white; color: var(--navy); border: none; padding: 13px 26px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 18px rgba(0,0,0,0.2); }
+  .btn-white:hover { background: var(--green-light); color: white; transform: translateY(-2px); }
+  .btn-outline-white { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.4); padding: 11px 24px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; }
+  .btn-outline-white:hover { border-color: var(--green-light); background: rgba(94,196,122,0.1); }
+
+  #testimonials { background: var(--white); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; max-width: 1100px; }
+  .testi-card { background: var(--off-white); border-radius: 16px; padding: 28px; box-shadow: 0 3px 18px rgba(0,31,91,0.08); border-top: 4px solid var(--green-mid); transition: transform 0.3s; }
+  .testi-card:hover { transform: translateY(-4px); }
+  .testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-text { font-size: 0.9rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--blue-main), var(--green-mid)); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+  .testi-name { font-weight: 700; color: var(--navy); font-size: 0.9rem; }
+  .testi-project { font-size: 0.75rem; color: var(--green-mid); font-weight: 600; }
+
+  #faq { background: var(--off-white); }
+  .faq-inner { max-width: 760px; }
+  .faq-list { margin-top: 40px; display: flex; flex-direction: column; gap: 14px; }
+  .faq-item { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,31,91,0.07); }
+  .faq-q { padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; color: var(--navy); font-size: 0.95rem; transition: background 0.2s; }
+  .faq-q:hover { background: var(--blue-pale); }
+  .faq-q .arrow { font-size: 1.1rem; transition: transform 0.25s; color: var(--green-mid); }
+  .faq-a { display: none; padding: 0 22px 18px; font-size: 0.875rem; color: var(--text-light); line-height: 1.7; }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .arrow { transform: rotate(180deg); }
+
+  #contact { background: linear-gradient(135deg, #e8f2fc, #e6f7ec); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: 70px; align-items: start; max-width: 1100px; }
+  .contact-desc { font-size: 0.95rem; color: var(--text-light); line-height: 1.7; margin-bottom: 32px; }
+  .contact-incentive { background: linear-gradient(135deg, rgba(46,153,82,0.12), rgba(46,153,82,0.06)); border: 1px solid rgba(46,153,82,0.3); border-radius: 12px; padding: 18px 20px; margin-bottom: 28px; font-size: 0.875rem; color: var(--text-mid); line-height: 1.6; }
+  .contact-incentive strong { color: var(--green-dark); }
+  .contact-channels { display: flex; flex-direction: column; gap: 12px; }
+  .channel-link { display: flex; align-items: center; gap: 12px; background: white; border-radius: 10px; padding: 14px 18px; text-decoration: none; color: var(--text-dark); box-shadow: 0 2px 10px rgba(0,31,91,0.08); transition: transform 0.2s, box-shadow 0.2s; font-size: 0.875rem; font-weight: 500; }
+  .channel-link:hover { transform: translateX(4px); box-shadow: 0 4px 16px rgba(0,31,91,0.14); }
+  .channel-icon { font-size: 1.3rem; width: 36px; text-align: center; }
+  .contact-form { background: white; border-radius: 20px; padding: 36px; box-shadow: 0 8px 40px rgba(0,31,91,0.12); }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--navy); margin-bottom: 24px; }
+  .form-group { margin-bottom: 18px; }
+  label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-mid); margin-bottom: 6px; letter-spacing: 0.04em; text-transform: uppercase; }
+  input, select, textarea { width: 100%; padding: 11px 14px; border: 1.5px solid var(--sand); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text-dark); background: var(--off-white); transition: border-color 0.2s, box-shadow 0.2s; outline: none; }
+  input:focus, select:focus, textarea:focus { border-color: var(--green-mid); box-shadow: 0 0 0 3px rgba(46,153,82,0.12); }
+  textarea { resize: vertical; min-height: 90px; }
+  .btn-submit { width: 100%; background: var(--green-mid); color: white; border: none; padding: 14px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; letter-spacing: 0.04em; transition: all 0.2s; box-shadow: 0 4px 18px rgba(46,153,82,0.35); }
+  .btn-submit:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+  footer { background: var(--navy); color: rgba(255,255,255,0.7); padding: 50px 60px 30px; text-align: center; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: white; margin-bottom: 6px; }
+  .footer-logo span { color: var(--green-light); }
+  .footer-tagline { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 30px; letter-spacing: 0.06em; }
+  .footer-links { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; margin-bottom: 28px; }
+  .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--green-light); }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; }
+  .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+  .sticky-cta { position: fixed; bottom: 24px; right: 24px; z-index: 998; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+  .sticky-btn { display: flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.83rem; cursor: pointer; border: none; text-decoration: none; box-shadow: 0 4px 20px rgba(0,0,0,0.2); transition: transform 0.2s, box-shadow 0.2s; letter-spacing: 0.02em; }
+  .sticky-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(0,0,0,0.25); }
+  .sticky-wa { background: #25d366; color: white; }
+  .sticky-msg { background: #0084ff; color: white; }
+
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,18,56,0.7); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center; }
+  .modal-overlay.active { display: flex; }
+  .modal { background: white; border-radius: 20px; padding: 40px; max-width: 520px; width: 90%; max-height: 90vh; overflow-y: auto; position: relative; animation: scaleIn 0.25s ease; }
+  .modal-close { position: absolute; top: 16px; right: 20px; font-size: 1.4rem; cursor: pointer; color: var(--text-light); background: none; border: none; line-height: 1; }
+  .modal-close:hover { color: var(--navy); }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .modal-sub { font-size: 0.875rem; color: var(--text-light); margin-bottom: 24px; }
+
+  .compute-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+  .compute-tab { flex: 1; padding: 9px; border-radius: 8px; border: 2px solid var(--sand); background: var(--off-white); font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text-mid); transition: all 0.2s; text-align: center; }
+  .compute-tab.active { border-color: var(--green-mid); background: var(--green-pale); color: var(--green-dark); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .preselling-note { background: var(--green-pale); border: 1px solid rgba(46,153,82,0.3); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 0.8rem; color: var(--green-dark); line-height: 1.6; }
+
+  .compute-result { background: var(--off-white); border-radius: 12px; padding: 20px; margin-top: 16px; display: none; border: 1px solid var(--sand); }
+  .compute-result.show { display: block; }
+  .result-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--sand); }
+  .result-row:last-child { border-bottom: none; }
+  .result-label { font-size: 0.83rem; color: var(--text-light); }
+  .result-value { font-size: 0.9rem; font-weight: 600; color: var(--navy); }
+  .result-note { margin-top: 12px; padding: 10px 14px; background: rgba(201,150,60,0.08); border: 1px solid rgba(201,150,60,0.25); border-radius: 8px; font-size: 0.75rem; color: #7a5a1e; line-height: 1.6; text-align: center; }
+  .result-note a { color: var(--green-dark); font-weight: 700; text-decoration: none; }
+  .result-note a:hover { text-decoration: underline; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+  @keyframes fadeLeft { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:none; } }
+  @keyframes scaleIn { from { opacity:0; transform:scale(0.92); } to { opacity:1; transform:none; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media(max-width: 1100px) { .hero-projects-preview { display: none; } .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 40px; } .projects-grid, .why-grid, .testi-grid { grid-template-columns: 1fr 1fr; } }
+  @media(max-width: 700px) { nav { padding: 0 20px; } .nav-links { display: none; } section { padding: 60px 24px; } #hero { padding: 90px 24px 50px; } .projects-grid, .why-grid, .testi-grid { grid-template-columns: 1fr; } .hero-title { font-size: 2.1rem; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><img src="https://drive.google.com/thumbnail?id=1Mge7NBtNCkOAF_xEoy0JlXn6SHRXr6Sd&sz=w1200" alt="Dolmarland Logo" style="height:38px;width:auto;vertical-align:middle;margin-right:8px;border-radius:4px;">Dolmar<span>land</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#updates">Updates</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal('visit')">Book Site Visit</button>
+</nav>
+
+<section id="hero">
+  <div class="hero-banner-bg"><img src="https://drive.google.com/thumbnail?id=1IANUDzbaoyt7eHjEINdt6QfffSu6u6Nw&sz=w1200" alt="Dolmarland Banner"/></div>
+  <div class="hero-bg-decor"></div>
+  <div class="hero-leaf"></div>
+  <div class="hero-leaf2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Award-Winning Developer · 52 Years in Service</div>
+    <h1 class="hero-title">Find Your <em>Dream Home</em> in Bulacan's Best Communities</h1>
+    <p class="hero-sub">Explore Bella Vista, Northgrove Hills, and Legacia — complete with amenities, gated security, and homes designed for your family's future.</p>
+    <div class="hero-badges-row">
+      <div class="badge-pill"><span>🏆</span> 3 Award-Winning Projects</div>
+      <div class="badge-pill"><span>🏠</span> 7,000+ Quality Homes Built</div>
+      <div class="badge-pill"><span>🔒</span> Gated Community</div>
+      <div class="badge-pill"><span>📍</span> Near Essentials</div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="openModal('visit')">📅 Book a Free Site Visit</button>
+      <button class="btn-secondary" onclick="openModal('compute')">🧮 Compute Your Payment</button>
+    </div>
+  </div>
+  <div class="hero-projects-preview">
+    <div class="preview-card"><div class="preview-img bella">🏡</div><div class="preview-info"><div class="preview-name">Bella Vista</div><div class="preview-price">₱4.5M – ₱5.5M</div></div></div>
+    <div class="preview-card"><div class="preview-img north">🌳</div><div class="preview-info"><div class="preview-name">Northgrove Hills</div><div class="preview-price">₱3.2M – ₱4.5M</div></div></div>
+    <div class="preview-card"><div class="preview-img legacia">🏠</div><div class="preview-info"><div class="preview-name">Legacia</div><div class="preview-price">₱3.4M – ₱5.5M</div></div></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="about-circle">🏠</div>
+      <div class="about-badge-float f1"><span class="num">52</span>Years in Service</div>
+      <div class="about-badge-float f2"><span class="num">7,000+</span>Homes Built</div>
+      <div class="about-badge-float f3"><span class="num">3</span>Award-Winning Projects</div>
+    </div>
+    <div class="about-text fade-in">
+      <span class="section-label">About Dolmarland</span>
+      <h2 class="section-title">Building Dreams,<br>One Home at a Time</h2>
+      <p class="section-sub">Dolmarland has been transforming communities in Bulacan for over 52 years — with award-winning, family-friendly homes designed for comfort, convenience, and lasting value. Over 7,000+ quality homes built and counting.</p>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <div class="highlight-icon">🛡️</div>
+          <div>
+            <div class="highlight-title">Trusted Developer — 52 Years Strong</div>
+            <div class="highlight-text">Over half a century of building quality homes across Bulacan. More than 7,000 families now call a Dolmarland community home.</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🏆</div>
+          <div>
+            <div class="highlight-title">Award-Winning Projects</div>
+            <div class="highlight-text">Our communities are recognized for excellence across every category.</div>
+            <div class="awards-pills">
+              <span class="award-pill">Best Mid-Range Housing</span>
+              <span class="award-pill">Best Affordable Housing</span>
+              <span class="award-pill">Best Investment 2025</span>
+              <span class="award-pill">Best Housing Design</span>
+            </div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">💚</div>
+          <div>
+            <div class="highlight-title">Client-Focused Excellence</div>
+            <div class="highlight-text">Homes near highways & essentials, flexible payment terms, secure gated communities, and FREE site visit shuttle service for your family.</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Explore Our Projects →</button>
+        <button class="btn-secondary" style="color:var(--navy);border-color:var(--navy);" onclick="openModal('visit')">Book Free Site Visit</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <span class="section-label">Our Communities</span>
+  <h2 class="section-title">Explore Our Projects</h2>
+  <p class="section-sub">Three award-winning communities in Bulacan, each designed with your family in mind.</p>
+  <div class="projects-grid">
+    <div class="project-card fade-in">
+      <div class="project-banner bella" style="background:none;padding:0;height:220px;cursor:pointer;" onclick="openModal('bella-gallery')">
+        <img src="https://drive.google.com/thumbnail?id=1ANGUuZoC4UxaIoOiv2ejDpPEWEGblzza&sz=w1200" alt="Bella Vista" style="width:100%;height:100%;object-fit:cover;"/>
+        <div class="project-banner-label">Bella Vista</div>
+        <div class="project-award-badge">🏆 Best Mid-Range</div>
+        <div style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.55);color:white;font-size:0.72rem;padding:5px 10px;border-radius:20px;backdrop-filter:blur(4px);">📸 View Photos</div>
+      </div>
+      <div class="project-body">
+        <div class="project-name">Bella Vista</div>
+        <div class="project-location">📍 Along Gov. Fortuna to Halili Rd., Brgy. San Vicente, Sta. Maria, Bulacan</div>
+        <div class="project-price-row"><div class="project-price">₱4.5M – ₱5.5M</div><div class="project-type">Single Attached</div></div>
+        <ul class="project-features">
+          <li>Complete Finish Turnover</li><li>Near major highway</li><li>Secured gated community</li>
+          <li>Amenities included (Pool, etc.)</li><li>Near schools, malls & essentials</li><li>🏆 Awarded Best Mid-Range Housing</li>
+        </ul>
+        <div class="project-btns" style="flex-direction:column;gap:8px;">
+          <button class="btn-green-sm" style="width:100%;" onclick="openModal('bella-gallery')">📸 View Details & Photos</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-outline-sm" onclick="openModal('compute')">🧮 Compute</button>
+            <button class="btn-green-sm" onclick="openModal('visit')">📅 Book Visit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-banner north" style="background:none;padding:0;height:220px;cursor:pointer;" onclick="openModal('ngh-gallery')">
+        <img src="https://drive.google.com/thumbnail?id=110stUkx_I4IsXCzH1A_ut-QhkBqp58a_&sz=w1200" alt="Northgrove Hills" style="width:100%;height:100%;object-fit:cover;"/>
+        <div class="project-banner-label">Northgrove Hills</div>
+        <div class="project-award-badge">🏆 Best Affordable</div>
+        <div style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.55);color:white;font-size:0.72rem;padding:5px 10px;border-radius:20px;backdrop-filter:blur(4px);">📸 View Photos</div>
+      </div>
+      <div class="project-body">
+        <div class="project-name">Northgrove Hills</div>
+        <div class="project-location">📍 Brgy. Catmon, Sta. Maria, Bulacan</div>
+        <div class="project-price-row"><div class="project-price">₱3.2M – ₱4.5M</div><div class="project-type">Single Attached</div></div>
+        <ul class="project-features">
+          <li>Complete Finish Turnover</li><li>Near major highway</li><li>Secured gated community</li>
+          <li>Amenities included</li><li>1.4-Hectare Lush Tree Park</li><li>🏆 Awarded Best Affordable Housing</li>
+        </ul>
+        <div class="project-btns" style="flex-direction:column;gap:8px;">
+          <button class="btn-green-sm" style="width:100%;" onclick="openModal('ngh-gallery')">📸 View Details & Photos</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-outline-sm" onclick="openModal('compute')">🧮 Compute</button>
+            <button class="btn-green-sm" onclick="openModal('visit')">📅 Book Visit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-banner legacia" style="background:none;padding:0;height:220px;cursor:pointer;" onclick="openModal('legacia-gallery')">
+        <img src="https://drive.google.com/thumbnail?id=1TUGyMp6ghv6YATo3EfrLT-v8iGDbEtsd&sz=w1200" alt="Legacia" style="width:100%;height:100%;object-fit:cover;"/>
+        <div class="project-banner-label">Legacia</div>
+        <div class="project-award-badge">🏆 Best Investment</div>
+        <div style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.55);color:white;font-size:0.72rem;padding:5px 10px;border-radius:20px;backdrop-filter:blur(4px);">📸 View Photos</div>
+      </div>
+      <div class="project-body">
+        <div class="project-name">Legacia</div>
+        <div class="project-location">📍 Along Baliwag-Candaba Rd., Brgy. Hinukay & Paitan, Baliwag, Bulacan</div>
+        <div class="project-price-row"><div class="project-price">₱3.4M – ₱5.5M</div><div class="project-type">Single Attached</div></div>
+        <ul class="project-features">
+          <li>Complete Finish Turnover</li><li>Near major highway</li><li>Secured gated community</li>
+          <li>Amenities included</li><li>🏆 Best Investment Property 2025</li><li>🏆 Best Housing Design & Value 2024</li>
+        </ul>
+        <div class="project-btns" style="flex-direction:column;gap:8px;">
+          <button class="btn-green-sm" style="width:100%;" onclick="openModal('legacia-gallery')">📸 View Details & Photos</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-outline-sm" onclick="openModal('compute')">🧮 Compute</button>
+            <button class="btn-green-sm" onclick="openModal('visit')">📅 Book Visit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <span class="section-label">Why Dolmarland</span>
+  <h2 class="section-title">Why Choose Dolmarland?</h2>
+  <p class="section-sub">We don't just build houses — we build communities where families thrive for generations.</p>
+  <div class="why-grid">
+    <div class="why-card fade-in"><div class="why-icon">🏆</div><div class="why-title">Award-Winning Homes</div><div class="why-text">Recognized for best mid-range, affordable, and investment properties. Our 52-year track record speaks for our quality.</div></div>
+    <div class="why-card fade-in"><div class="why-icon">📍</div><div class="why-title">Prime Locations</div><div class="why-text">Strategically located near highways, schools, hospitals, malls, and all daily essentials in Bulacan.</div></div>
+    <div class="why-card fade-in"><div class="why-icon">🔒</div><div class="why-title">Gated & Secure</div><div class="why-text">Family-friendly neighborhoods with 24/7 security, amenities, and beautifully planned community spaces.</div></div>
+    <div class="why-card fade-in"><div class="why-icon">🏗️</div><div class="why-title">Quality Construction</div><div class="why-text">Durable materials and modern layouts, delivered as complete finish turnover homes ready for your family to move in.</div></div>
+    <div class="why-card fade-in"><div class="why-icon">💰</div><div class="why-title">Flexible Payments</div><div class="why-text">Free payment computation, Pag-IBIG & bank financing, plus Pre-Selling Promo: 0% interest on DP (12, 24, or 36 months).</div></div>
+    <div class="why-card fade-in"><div class="why-icon">🚐</div><div class="why-title">FREE Shuttle & Online Tour</div><div class="why-text">We offer FREE hatid-sundo shuttle service for site visits — or join our FREE Online Video Call Presentation from home!</div></div>
+  </div>
+  <div class="why-ctas">
+    <button class="btn-white" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Explore Projects →</button>
+    <button class="btn-outline-white" onclick="openModal('visit')">Book a Free Site Visit →</button>
+  </div>
+</section>
+
+<section id="updates" style="background: var(--white); padding: 90px 60px;">
+  <span class="section-label">Latest News</span>
+  <h2 class="section-title">Site Updates 2026 🏗️</h2>
+  <p class="section-sub">Ang aming mga komunidad ay patuloy na umuunlad! Tingnan ang mga pinakabagong update sa bawat project.</p>
+  <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:28px; margin-top:48px; max-width:1200px;">
+
+    <!-- Bella Vista Updates -->
+    <div class="fade-in" style="background:var(--off-white);border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,31,91,0.08);">
+      <div style="background:linear-gradient(135deg,#0a2d6b,#2d7dd2);padding:16px 20px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:1.3rem;">🏡</span>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;color:white;font-size:1rem;">Bella Vista</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.7);">Sta. Maria, Bulacan</div>
+        </div>
+        <span style="margin-left:auto;background:var(--green-mid);color:white;font-size:0.68rem;font-weight:700;padding:3px 8px;border-radius:12px;">2026</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;">
+        <img src="https://drive.google.com/thumbnail?id=1TofYdmTUv087bgTl22bkrQVb2CsoZ1aq&sz=w1200" style="width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openModal('bella-gallery')" alt="BV Update"/>
+        <img src="https://drive.google.com/thumbnail?id=15HriWEQI205aX03wYvWfT19adBNvRkgS&sz=w1200" style="width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openModal('bella-gallery')" alt="BV Update"/>
+        <img src="https://drive.google.com/thumbnail?id=1U6TqHDWUtr5_93Pn-Qk4XbZ5gnyeKbI0&sz=w1200" style="width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openModal('bella-gallery')" alt="BV Update"/>
+        <img src="https://drive.google.com/thumbnail?id=1M7BeFH_poI5RErwItshE2aB81DYno91z&sz=w1200" style="width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openModal('bella-gallery')" alt="BV Update"/>
+      </div>
+      <div style="padding:14px 16px 16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <img src="https://drive.google.com/thumbnail?id=1cIQuaGqb-7bjep6EjpEgWf2VCfzVZjMP&sz=w1200" style="width:48px;height:48px;object-fit:cover;border-radius:8px;border:2px solid var(--gold);" alt="Award"/>
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--gold);">🏆 Award-Winning</div>
+            <div style="font-size:0.72rem;color:var(--text-light);">Best Mid-Range Housing</div>
+          </div>
+        </div>
+        <button class="btn-green-sm" style="width:100%;" onclick="openModal('bella-gallery')">View Full Gallery →</button>
+      </div>
+    </div>
+
+    <!-- NGH Updates -->
+    <div class="fade-in" style="background:var(--off-white);border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,31,91,0.08);">
+      <div style="background:linear-gradient(135deg,#1a6b3a,#5ec47a);padding:16px 20px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:1.3rem;">🌳</span>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;color:white;font-size:1rem;">Northgrove Hills</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.7);">Sta. Maria, Bulacan</div>
+        </div>
+        <span style="margin-left:auto;background:rgba(255,255,255,0.25);color:white;font-size:0.68rem;font-weight:700;padding:3px 8px;border-radius:12px;">2026</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px;">
+        <img src="https://drive.google.com/thumbnail?id=1Gs1icg9dzDBtniqmhWlTwkMDERxOkEa1&sz=w1200" style="width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openModal('ngh-gallery')" alt="NGH Update"/>
+        <img src="https://drive.google.com/thumbnail?id=1YB9oK8azfnbzcwd-1Y5kY8i8rm0ApQ3q&sz=w1200" style="width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openModal('ngh-gallery')" alt="NGH Update"/>
+        <img src="https://drive.google.com/thumbnail?id=1BlBtBiWOflA2QuKK0FxB7ymdmp9QGtRJ&sz=w1200" style="width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openModal('ngh-gallery')" alt="NGH Update"/>
+      </div>
+      <div style="padding:14px 16px 16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <img src="https://drive.google.com/thumbnail?id=14q01yMDC0YOmI5xLyFfT6WnaRQfaHaVN&sz=w1200" style="width:48px;height:48px;object-fit:cover;border-radius:8px;border:2px solid var(--gold);" alt="Award"/>
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--gold);">🏆 Award-Winning</div>
+            <div style="font-size:0.72rem;color:var(--text-light);">Best Affordable Housing</div>
+          </div>
+        </div>
+        <button class="btn-green-sm" style="width:100%;" onclick="openModal('ngh-gallery')">View Full Gallery →</button>
+      </div>
+    </div>
+
+    <!-- Legacia Updates -->
+    <div class="fade-in" style="background:var(--off-white);border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,31,91,0.08);">
+      <div style="background:linear-gradient(135deg,#001238,#1a4a8a 60%,#2e9952);padding:16px 20px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:1.3rem;">🏠</span>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;color:white;font-size:1rem;">Legacia</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.7);">Baliwag, Bulacan</div>
+        </div>
+        <span style="margin-left:auto;background:var(--green-mid);color:white;font-size:0.68rem;font-weight:700;padding:3px 8px;border-radius:12px;">2026</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px;">
+        <img src="https://drive.google.com/thumbnail?id=1s4faDjSuX0OrxBlGC4FVQPMWhPg_BlEQ&sz=w1200" style="width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openModal('legacia-gallery')" alt="Legacia Update"/>
+        <img src="https://drive.google.com/thumbnail?id=10jyI8vqszD_zdg5cw8dNrjOulJpXRe1p&sz=w1200" style="width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openModal('legacia-gallery')" alt="Legacia Update"/>
+        <img src="https://drive.google.com/thumbnail?id=1QLTQV2UYTF0MMh872tNx7ZyOyTJjs6Mu&sz=w1200" style="width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openModal('legacia-gallery')" alt="Legacia Update"/>
+      </div>
+      <div style="padding:14px 16px 16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <img src="https://drive.google.com/thumbnail?id=1U7bwinHh2COUqLI-NYiv5I0vZOCT9uTF&sz=w1200" style="width:48px;height:48px;object-fit:cover;border-radius:8px;border:2px solid var(--gold);" alt="Award"/>
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--gold);">🏆 Multi-Award Winner</div>
+            <div style="font-size:0.72rem;color:var(--text-light);">Best Investment 2025 & 2024</div>
+          </div>
+        </div>
+        <button class="btn-green-sm" style="width:100%;" onclick="openModal('legacia-gallery')">View Full Gallery →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="testimonials">
+  <span class="section-label">Happy Homeowners</span>
+  <h2 class="section-title">What Our Families Say</h2>
+  <p class="section-sub">Real stories from real homeowners who chose Dolmarland for their family's future.</p>
+  <div class="testi-grid">
+    <div class="testi-card fade-in"><div class="testi-stars">★★★★★</div><p class="testi-text">"Napakaganda ng community ng Bella Vista! Safe ang pamilya ko, malapit sa lahat ng kailangan namin. Best decision namin bilang mag-asawa!"</p><div class="testi-author"><div class="testi-avatar">👩</div><div><div class="testi-name">Maria Santos</div><div class="testi-project">Bella Vista Homeowner</div></div></div></div>
+    <div class="testi-card fade-in"><div class="testi-stars">★★★★★</div><p class="testi-text">"Northgrove Hills — sobrang laking buhay na ginawa nito para sa amin. Yung tree park is such a bonus for our kids. Highly recommended!"</p><div class="testi-author"><div class="testi-avatar">👨</div><div><div class="testi-name">Carlo Reyes</div><div class="testi-project">Northgrove Hills Homeowner</div></div></div></div>
+    <div class="testi-card fade-in"><div class="testi-stars">★★★★★</div><p class="testi-text">"Legacia is truly the best investment. The design is modern, location is perfect, at ang value ng property tumataas pa! Salamat Dolmarland!"</p><div class="testi-author"><div class="testi-avatar">👩</div><div><div class="testi-name">Ana Dela Cruz</div><div class="testi-project">Legacia Homeowner</div></div></div></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="faq-inner">
+    <span class="section-label">FAQ</span>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Everything you need to know about buying your Dolmarland home.</p>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I reserve a unit? <span class="arrow">▼</span></div><div class="faq-a">You can reserve a unit by filling out our inquiry form, booking a free site visit, or contacting our team via WhatsApp/Viber at +63 967 347 2136. Our agents will guide you through the full reservation process.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What are the payment terms? <span class="arrow">▼</span></div><div class="faq-a">We offer flexible payment options including bank financing (Pag-IBIG, BDO, BPI, etc.), in-house financing, and our exclusive Pre-Selling Promo: pay your Down Payment in 12, 24, or 36 monthly installments at 0% interest (minimum 10% down payment). Contact us for a personalized quote.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is included in the turnover? <span class="arrow">▼</span></div><div class="faq-a">All units are delivered as complete finish turnover — meaning painted walls, tiled floors, complete bathroom fixtures, kitchen provisions, and all basic finishings. Ready for you to move in!</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I schedule a site visit? <span class="arrow">▼</span></div><div class="faq-a">Click the "Book a Free Site Visit" button, fill in your details, and our team will confirm your schedule. We offer FREE shuttle service (hatid-sundo) to and from the site, or a FREE Online Video Call Presentation — whichever is more convenient for you!</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Are the communities really gated and secure? <span class="arrow">▼</span></div><div class="faq-a">Yes! All Dolmarland communities feature 24/7 security with perimeter walls, entry gates, and trained guards — giving your family the safety and peace of mind you deserve.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info fade-in">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Ready to Find Your Dream Home?</h2>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;background:white;border-radius:14px;padding:16px 18px;box-shadow:0 3px 16px rgba(0,31,91,0.1);">
+        <img src="https://drive.google.com/thumbnail?id=1Cb87mW2bUhZ94kN9VQfl9rCnQVaQmP8_&sz=w1200" alt="Margaux Panizal" style="width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid var(--green-mid);flex-shrink:0;"/>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;color:var(--navy);font-size:1rem;">Margaux Panizal</div>
+          <div style="font-size:0.78rem;color:var(--green-mid);font-weight:600;">Licensed Real Estate Agent</div>
+          <div style="font-size:0.75rem;color:var(--text-light);margin-top:2px;">Dolmarland Properties · Bulacan</div>
+        </div>
+      </div>
+      <p class="contact-desc">Our dedicated team is here to help you every step of the way — from inquiry to turnover.</p>
+      <div class="contact-incentive">
+        🎁 <strong>FREE Offer:</strong> Book a site visit today and get FREE shuttle service (hatid-sundo), FREE payment computation, and a personalized consultation — or join our FREE Online Video Call Presentation! No commitment required.
+      </div>
+      <div class="contact-channels">
+        <a href="https://wa.me/639673472136" target="_blank" class="channel-link"><span class="channel-icon">📱</span> WhatsApp / Viber: +63 967 347 2136</a>
+        <a href="https://www.facebook.com/messages/t/DolmarlandPropertiesByMargauxPanizal" target="_blank" class="channel-link"><span class="channel-icon">💬</span> FB/Messenger: Dolmarland Properties by Margaux Panizal</a>
+        <a href="https://www.facebook.com/MargauxFaith" target="_blank" class="channel-link"><span class="channel-icon">👤</span> Official FB Account: Margaux Faith</a>
+        <a href="/cdn-cgi/l/email-protection#0e686f677a667e6f6067746f623c394e69636f6762206d6163" class="channel-link"><span class="channel-icon">📧</span> Email: <span class="__cf_email__" data-cfemail="e583848c918d95848b8c9f8489d7d2a58288848c89cb868a88">[email&#160;protected]</span></a>
+      </div>
+    </div>
+    <div class="contact-form fade-in">
+      <div class="form-title">Send Us a Message</div>
+      <div class="form-group"><label>Full Name</label><input type="text" placeholder="e.g. Maria Santos" /></div>
+      <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+63 XXX XXX XXXX" /></div>
+      <div class="form-group"><label>Preferred Project</label>
+        <select><option value="">-- Select a Project --</option><option>Bella Vista (₱4.5M – ₱5.5M)</option><option>Northgrove Hills (₱3.2M – ₱4.5M)</option><option>Legacia (₱3.4M – ₱5.5M)</option><option>Open to All Projects</option></select>
+      </div>
+      <div class="form-group"><label>Preferred Visit Type</label>
+        <select><option>Actual Site Visit (FREE Shuttle Hatid-Sundo)</option><option>Online Video Call Presentation</option></select>
+      </div>
+      <div class="form-group"><label>Message (Optional)</label><textarea placeholder="Tell us how we can help..."></textarea></div>
+      <button class="btn-submit" onclick="handleSubmit()">Submit Inquiry 🏡</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Dolmar<span>land</span></div>
+  <div class="footer-tagline">LamangKaSaDolmarLand</div>
+  <div class="footer-links">
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#why">Why Us</a>
+    <a href="#testimonials">Testimonials</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </div>
+  <hr class="footer-divider"/>
+  <p class="footer-copy">© 2025 Dolmarland Properties. All rights reserved. Building Dreams in Bulacan for 52 Years.</p>
+</footer>
+
+<div class="sticky-cta">
+  <a href="https://wa.me/639673472136" target="_blank" class="sticky-btn sticky-wa">💬 WhatsApp</a>
+  <a href="https://www.facebook.com/messages/t/DolmarlandPropertiesByMargauxPanizal" target="_blank" class="sticky-btn sticky-msg">📩 Messenger</a>
+</div>
+
+<!-- BOOK VISIT MODAL -->
+<div class="modal-overlay" id="modal-visit">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('visit')">✕</button>
+    <div class="modal-title">📅 Book a Free Site Visit</div>
+    <div class="modal-sub">FREE shuttle hatid-sundo or Online Video Call — your choice!</div>
+    <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name"/></div>
+    <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+63 XXX XXX XXXX"/></div>
+    <div class="form-group"><label>Project to Visit</label>
+      <select><option value="">-- Choose Project --</option><option>Bella Vista – Sta. Maria, Bulacan</option><option>Northgrove Hills – Sta. Maria, Bulacan</option><option>Legacia – Baliwag, Bulacan</option></select>
+    </div>
+    <div class="form-group"><label>Visit Type</label>
+      <select><option>Actual Site Visit (FREE Shuttle Hatid-Sundo)</option><option>Online Video Call Presentation</option></select>
+    </div>
+    <div class="form-group"><label>Preferred Date</label><input type="date"/></div>
+    <button class="btn-submit" onclick="handleSubmit(); closeModal('visit')">Confirm Booking 🏡</button>
+  </div>
+</div>
+
+<!-- COMPUTE MODAL -->
+<div class="modal-overlay" id="modal-compute">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('compute')">✕</button>
+    <div class="modal-title">🧮 Compute Your Payment</div>
+    <div class="modal-sub">Choose your preferred payment scheme below.</div>
+    <div class="compute-tabs">
+      <button class="compute-tab active" onclick="switchTab('bank')">🏦 Bank / Pag-IBIG</button>
+      <button class="compute-tab" onclick="switchTab('presell')">🌟 Pre-Selling Promo</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-bank">
+      <div class="form-group"><label>Select Project</label>
+        <select id="compute-project"><option value="">-- Choose Project --</option><option value="4500000">Bella Vista – starting ₱4.5M</option><option value="3200000">Northgrove Hills – starting ₱3.2M</option><option value="3400000">Legacia – starting ₱3.4M</option></select>
+      </div>
+      <div class="form-group"><label>Down Payment (%)</label>
+        <select id="compute-dp"><option value="10">10%</option><option value="20" selected>20%</option><option value="30">30%</option><option value="40">40%</option></select>
+      </div>
+      <div class="form-group"><label>Loan Term (Years)</label>
+        <select id="compute-term"><option value="10">10 years</option><option value="15">15 years</option><option value="20" selected>20 years</option><option value="25">25 years</option></select>
+      </div>
+      <div class="form-group"><label>Interest Rate</label>
+        <select id="compute-rate"><option value="6">6% (Pag-IBIG)</option><option value="7" selected>7% (Bank)</option><option value="8">8% (Bank)</option></select>
+      </div>
+      <button class="btn-submit" onclick="computeBank()">Calculate Monthly Payment</button>
+      <div class="compute-result" id="compute-result-bank">
+        <div class="result-row"><span class="result-label">Property Price</span><span class="result-value" id="res-price"></span></div>
+        <div class="result-row"><span class="result-label">Down Payment</span><span class="result-value" id="res-dp"></span></div>
+        <div class="result-row"><span class="result-label">Loan Amount</span><span class="result-value" id="res-loan"></span></div>
+        <div class="result-row"><span class="result-label">Est. Monthly Payment</span><span class="result-value" id="res-monthly" style="color:var(--green-mid);font-size:1.1rem;font-weight:700;"></span></div>
+        <div class="result-note">⚠️ This is an <strong>estimate only</strong>, not the exact computation. Actual figures may vary based on your application. <a href="https://wa.me/639673472136" target="_blank">Message us</a> for your exact computation!</div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-presell">
+      <div class="preselling-note">🌟 <strong>Pre-Selling Promo Terms!</strong><br>Pay your Down Payment in <strong>12, 24, or 36 monthly installments</strong> at <strong>0% interest</strong>. Minimum down payment is <strong>10%</strong> of the total contract price.</div>
+      <div class="form-group"><label>Select Project</label>
+        <select id="ps-project"><option value="">-- Choose Project --</option><option value="4500000">Bella Vista – starting ₱4.5M</option><option value="3200000">Northgrove Hills – starting ₱3.2M</option><option value="3400000">Legacia – starting ₱3.4M</option></select>
+      </div>
+      <div class="form-group"><label>Down Payment (%)</label>
+        <select id="ps-dp"><option value="10">10% (Minimum)</option><option value="20">20%</option><option value="30">30%</option><option value="40">40%</option></select>
+      </div>
+      <div class="form-group"><label>DP Term (0% Interest)</label>
+        <select id="ps-term"><option value="12">12 Months</option><option value="24">24 Months</option><option value="36">36 Months</option></select>
+      </div>
+      <button class="btn-submit" onclick="computePresell()">Calculate DP Monthly</button>
+      <div class="compute-result" id="compute-result-presell">
+        <div class="result-row"><span class="result-label">Property Price</span><span class="result-value" id="ps-res-price"></span></div>
+        <div class="result-row"><span class="result-label">Total Down Payment</span><span class="result-value" id="ps-res-dp"></span></div>
+        <div class="result-row"><span class="result-label">DP Term</span><span class="result-value" id="ps-res-term"></span></div>
+        <div class="result-row"><span class="result-label" style="color:var(--green-dark);font-weight:700;">Monthly DP (0% Interest!)</span><span class="result-value" id="ps-res-monthly" style="color:var(--green-mid);font-size:1.1rem;font-weight:700;"></span></div>
+        <div class="result-row"><span class="result-label">Remaining Balance (for Bank/Pag-IBIG)</span><span class="result-value" id="ps-res-balance"></span></div>
+        <div class="result-note">⚠️ This is an <strong>estimate only</strong>, not the exact computation. Actual figures may vary. <a href="https://wa.me/639673472136" target="_blank">Message us</a> for your exact computation and unit availability!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+
+  function openModal(type) { document.getElementById('modal-' + type).classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeModal(type) { document.getElementById('modal-' + type).classList.remove('active'); document.body.style.overflow = ''; }
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) { if (e.target === this) { this.classList.remove('active'); document.body.style.overflow = ''; } });
+  });
+
+  function switchTab(tab) {
+    document.querySelectorAll('.compute-tab').forEach((t,i) => t.classList.toggle('active', (tab==='bank'&&i===0)||(tab==='presell'&&i===1)));
+    document.getElementById('tab-bank').classList.toggle('active', tab==='bank');
+    document.getElementById('tab-presell').classList.toggle('active', tab==='presell');
+  }
+
+  const fmt = n => '₱' + Math.round(n).toLocaleString('en-PH');
+
+  function computeBank() {
+    const price = parseFloat(document.getElementById('compute-project').value);
+    if (!price) { alert('Please select a project.'); return; }
+    const dpPct = parseFloat(document.getElementById('compute-dp').value) / 100;
+    const years = parseInt(document.getElementById('compute-term').value);
+    const rate = parseFloat(document.getElementById('compute-rate').value) / 100 / 12;
+    const dp = price * dpPct, loan = price - dp, n = years * 12;
+    const monthly = loan * (rate * Math.pow(1+rate,n)) / (Math.pow(1+rate,n) - 1);
+    document.getElementById('res-price').textContent = fmt(price);
+    document.getElementById('res-dp').textContent = fmt(dp);
+    document.getElementById('res-loan').textContent = fmt(loan);
+    document.getElementById('res-monthly').textContent = fmt(monthly) + ' / mo.';
+    document.getElementById('compute-result-bank').classList.add('show');
+  }
+
+  function computePresell() {
+    const price = parseFloat(document.getElementById('ps-project').value);
+    if (!price) { alert('Please select a project.'); return; }
+    const dpPct = parseFloat(document.getElementById('ps-dp').value) / 100;
+    const term = parseInt(document.getElementById('ps-term').value);
+    const dp = price * dpPct, balance = price - dp, monthlyDp = dp / term;
+    document.getElementById('ps-res-price').textContent = fmt(price);
+    document.getElementById('ps-res-dp').textContent = fmt(dp);
+    document.getElementById('ps-res-term').textContent = term + ' months @ 0% Interest';
+    document.getElementById('ps-res-monthly').textContent = fmt(monthlyDp) + ' / mo.';
+    document.getElementById('ps-res-bala    document.getElementById('ps-res-balance').textContent = fmt(balance);
+    document.getElementById('compute-result-presell').classList.add('show');
+  }
+
+  function handleSubmit() { alert('Salamat! Our team will contact you shortly. LamangKaSaDolmarLand! 🏡'); }
+
+  // ---- GALLERY ----
+  let currentGallery = [], currentIndex = 0;
+  function openGalleryModal(images, index) {
+    currentGallery = images; currentIndex = index;
+    document.getElementById('gallery-img').src = images[index];
+    document.getElementById('gallery-counter').textContent = (index+1) + ' / ' + images.length;
+    updateThumbs();
+  }
+  function galleryNav(dir) {
+    currentIndex = (currentIndex + dir + currentGallery.length) % currentGallery.length;
+    document.getElementById('gallery-img').src = currentGallery[currentIndex];
+    document.getElementById('gallery-counter').textContent = (currentIndex+1) + ' / ' + currentGallery.length;
+    updateThumbs();
+  }
+  function updateThumbs() {
+    document.querySelectorAll('.gthumb').forEach((t,i) => t.classList.toggle('active', i===currentIndex));
+  }
+  document.addEventListener('keydown', e => {
+    if(document.getElementById('modal-bella-gallery') && document.getElementById('modal-bella-gallery').classList.contains('active')) {
+      if(e.key==='ArrowLeft') galleryNav(-1);
+      if(e.key==='ArrowRight') galleryNav(1);
+      if(e.key==='Escape') closeModal('bella-gallery');
+    }
+  });
+</script>
+
+<!-- ===== BELLA VISTA GALLERY MODAL ===== -->
+<style>
+  .project-modal { max-width: 860px !important; padding: 0 !important; overflow: hidden; }
+  .pm-header { background: linear-gradient(135deg, #0a2d6b, #2d7dd2); padding: 22px 28px; color: white; position: relative; }
+  .pm-header h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 900; margin-bottom: 4px; }
+  .pm-header p { font-size: 0.83rem; opacity: 0.8; }
+  .pm-award { display: inline-block; background: var(--gold); color: white; padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; margin-top: 8px; margin-right: 6px; }
+  .pm-close { position: absolute; top: 14px; right: 18px; background: rgba(255,255,255,0.2); border: none; color: white; font-size: 1.1rem; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+  .pm-close:hover { background: rgba(255,255,255,0.35); }
+  .pm-gallery-wrap { background: #0a1628; position: relative; }
+  .pm-main-img { width: 100%; height: 360px; object-fit: cover; display: block; }
+  .pm-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; font-size: 1.6rem; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; transition: background 0.2s; }
+  .pm-nav:hover { background: rgba(0,0,0,0.8); }
+  .pm-nav.prev { left: 12px; }
+  .pm-nav.next { right: 12px; }
+  .pm-counter { position: absolute; bottom: 10px; right: 14px; background: rgba(0,0,0,0.6); color: white; font-size: 0.75rem; padding: 3px 10px; border-radius: 12px; }
+  .pm-thumbs { display: flex; gap: 6px; padding: 8px 12px; background: #0d1f3c; overflow-x: auto; }
+  .gthumb { width: 60px; height: 44px; object-fit: cover; border-radius: 5px; cursor: pointer; opacity: 0.55; border: 2px solid transparent; flex-shrink: 0; transition: all 0.2s; }
+  .gthumb.active, .gthumb:hover { opacity: 1; border-color: var(--green-light); }
+  .pm-body { padding: 20px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pm-section-title { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--navy); font-size: 0.95rem; margin-bottom: 10px; border-bottom: 2px solid var(--green-mid); padding-bottom: 5px; }
+  .pm-features { list-style: none; }
+  .pm-features li { font-size: 0.82rem; color: var(--text-mid); padding: 5px 0; border-bottom: 1px solid var(--sand); display: flex; align-items: center; gap: 8px; }
+  .pm-features li::before { content: '✓'; color: var(--green-mid); font-weight: 700; flex-shrink: 0; }
+  .pm-model { background: var(--off-white); border-radius: 10px; padding: 12px 14px; border-left: 4px solid var(--blue-main); margin-bottom: 10px; }
+  .pm-model-name { font-weight: 700; color: var(--navy); font-size: 0.88rem; }
+  .pm-model-desc { font-size: 0.77rem; color: var(--text-light); margin-top: 3px; }
+  .pm-footer { padding: 14px 28px 22px; display: flex; gap: 12px; border-top: 1px solid var(--sand); }
+  .pm-footer button { flex: 1; padding: 12px; font-size: 0.88rem; border-radius: 8px; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 600; transition: all 0.2s; }
+  .pm-btn-green { background: var(--green-mid); color: white; border: none; box-shadow: 0 3px 12px rgba(46,153,82,0.3); }
+  .pm-btn-green:hover { background: var(--green-dark); }
+  .pm-btn-outline { border: 2px solid var(--navy); color: var(--navy); background: transparent; }
+  .pm-btn-outline:hover { background: var(--navy); color: white; }
+  @media(max-width:700px) { .pm-body { grid-template-columns: 1fr; } .pm-main-img { height: 220px; } }
+</style>
+
+<div class="modal-overlay" id="modal-bella-gallery">
+  <div class="modal project-modal">
+    <div class="pm-header">
+      <button class="pm-close" onclick="closeModal('bella-gallery')">✕</button>
+      <h2>Bella Vista</h2>
+      <p>📍 Along Gov. Fortuna to Halili Rd., Brgy. San Vicente, Sta. Maria, Bulacan</p>
+      <span class="pm-award">🏆 Best Mid-Range Housing</span>
+      <span class="pm-award">₱4.5M – ₱5.5M</span>
+    </div>
+    <div class="pm-gallery-wrap">
+      <img id="gallery-img" class="pm-main-img" src="https://drive.google.com/thumbnail?id=1ANGUuZoC4UxaIoOiv2ejDpPEWEGblzza&sz=w1200" alt="Bella Vista Photo"/>
+      <button class="pm-nav prev" onclick="galleryNav(-1)">‹</button>
+      <button class="pm-nav next" onclick="galleryNav(1)">›</button>
+      <div class="pm-counter" id="gallery-counter">1 / 18</div>
+    </div>
+    <div class="pm-thumbs">
+      <img class="gthumb active" src="https://drive.google.com/thumbnail?id=1ANGUuZoC4UxaIoOiv2ejDpPEWEGblzza&sz=w1200"  onclick="openGalleryModal(bellaPhotos,0)"  alt="Flyer"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=1UiFlAPSZv4NtdDnad1cLfvegbSKz-3Os&sz=w1200"  onclick="openGalleryModal(bellaPhotos,1)"  alt="Amenities"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=1Q_qNUR2AVr_egad8sLuRrlxCea_VUcRW&sz=w1200"  onclick="openGalleryModal(bellaPhotos,2)"  alt="Nearby"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=1BBV4yrvYgP1AH8SAesVNiqayLBbmyLM8&sz=w1200"  onclick="openGalleryModal(bellaPhotos,3)"  alt="Beatrice 1"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=1_Hso8rTGc3OSkYRGSqDbKB6R_U4BJVtl&sz=w1200"  onclick="openGalleryModal(bellaPhotos,4)"  alt="Beatrice 2"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=1rraF35FCvv3xtCCdTTrfkKW8O4GZ3t5G&sz=w1200"  onclick="openGalleryModal(bellaPhotos,5)"  alt="Beatrice 3"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=1pkFI18gDZZMpT2D8kAr9cOPh-ccOuERk&sz=w1200"  onclick="openGalleryModal(bellaPhotos,6)"  alt="Beatrice 4"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=1D15NQMsHwxuQpa9_Q3KxExaPNYrqteGe&sz=w1200"  onclick="openGalleryModal(bellaPhotos,7)"  alt="Bettina 1"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=122ElvfjrncAcSdhFmDeM7qPTOUWrUvwz&sz=w1200"  onclick="openGalleryModal(bellaPhotos,8)"  alt="Bettina 2"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=1bU_uG-XIAUTvYkCOtfSjWi6iKPqiv_D9&sz=w1200"  onclick="openGalleryModal(bellaPhotos,9)"  alt="Bettina 3"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=1WtQniCMUf_6A0-bHNzL1fuM0Bt_e7wdY&sz=w1200"  onclick="openGalleryModal(bellaPhotos,10)" alt="Bettina 4"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=1KUuDUaGL1nTix-r9oZygMUC-x7CPhU8C&sz=w1200"  onclick="openGalleryModal(bellaPhotos,11)" alt="Accessibility"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=1cIQuaGqb-7bjep6EjpEgWf2VCfzVZjMP&sz=w1200"  onclick="openGalleryModal(bellaPhotos,12)" alt="🏆 Award"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=1TofYdmTUv087bgTl22bkrQVb2CsoZ1aq&sz=w1200"  onclick="openGalleryModal(bellaPhotos,13)" alt="Update 1"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=15HriWEQI205aX03wYvWfT19adBNvRkgS&sz=w1200"  onclick="openGalleryModal(bellaPhotos,14)" alt="Update 2"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=1U6TqHDWUtr5_93Pn-Qk4XbZ5gnyeKbI0&sz=w1200"  onclick="openGalleryModal(bellaPhotos,15)" alt="Update 3"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=1M7BeFH_poI5RErwItshE2aB81DYno91z&sz=w1200"  onclick="openGalleryModal(bellaPhotos,16)" alt="Update 4"/>
+      <img class="gthumb"        src="https://drive.google.com/thumbnail?id=12lCY586E4DoSeJFOlbbStFl1jnLO3nXF&sz=w1200"  onclick="openGalleryModal(bellaPhotos,17)" alt="✨ End Slide"/>
+    </div>
+    <div class="pm-body">
+      <div>
+        <div class="pm-section-title">📋 Features & Amenities</div>
+        <ul class="pm-features">
+          <li>Complete Finish Turnover</li>
+          <li>Secured Gated Community</li>
+          <li>Swimming Pool (Done)</li>
+          <li>Additional Pool Area (In Progress)</li>
+          <li>Near Major Highway</li>
+          <li>Near Schools, Malls & Hospitals</li>
+          <li>Near All Daily Essentials</li>
+          <li>🏆 Best Mid-Range Housing Award</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pm-section-title">🏠 House Models</div>
+        <div class="pm-model">
+          <div class="pm-model-name">🏡 Beatrice Model</div>
+          <div class="pm-model-desc">Single Attached · Complete finish turnover · Layout & actual photos available</div>
+        </div>
+        <div class="pm-model">
+          <div class="pm-model-name">🏡 Bettina Model</div>
+          <div class="pm-model-desc">Single Attached · Complete finish turnover · Layout & actual photos available</div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="pm-section-title">📍 Accessibility</div>
+          <ul class="pm-features">
+            <li>Along Gov. Fortuna to Halili Rd.</li>
+            <li>Brgy. San Vicente, Sta. Maria, Bulacan</li>
+            <li>Near NLEX & major roads</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="pm-footer">
+      <button class="pm-btn-outline" onclick="closeModal('bella-gallery'); openModal('compute')">🧮 Compute Payment</button>
+      <button class="pm-btn-green"   onclick="closeModal('bella-gallery'); openModal('visit')">📅 Book Free Site Visit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const bellaPhotos = [
+  'https://drive.google.com/thumbnail?id=1ANGUuZoC4UxaIoOiv2ejDpPEWEGblzza&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1UiFlAPSZv4NtdDnad1cLfvegbSKz-3Os&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1Q_qNUR2AVr_egad8sLuRrlxCea_VUcRW&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1BBV4yrvYgP1AH8SAesVNiqayLBbmyLM8&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1_Hso8rTGc3OSkYRGSqDbKB6R_U4BJVtl&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1rraF35FCvv3xtCCdTTrfkKW8O4GZ3t5G&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1pkFI18gDZZMpT2D8kAr9cOPh-ccOuERk&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1D15NQMsHwxuQpa9_Q3KxExaPNYrqteGe&sz=w1200',
+  'https://drive.google.com/thumbnail?id=122ElvfjrncAcSdhFmDeM7qPTOUWrUvwz&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1bU_uG-XIAUTvYkCOtfSjWi6iKPqiv_D9&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1WtQniCMUf_6A0-bHNzL1fuM0Bt_e7wdY&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1KUuDUaGL1nTix-r9oZygMUC-x7CPhU8C&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1cIQuaGqb-7bjep6EjpEgWf2VCfzVZjMP&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1TofYdmTUv087bgTl22bkrQVb2CsoZ1aq&sz=w1200',
+  'https://drive.google.com/thumbnail?id=15HriWEQI205aX03wYvWfT19adBNvRkgS&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1U6TqHDWUtr5_93Pn-Qk4XbZ5gnyeKbI0&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1M7BeFH_poI5RErwItshE2aB81DYno91z&sz=w1200',
+  'https://drive.google.com/thumbnail?id=12lCY586E4DoSeJFOlbbStFl1jnLO3nXF&sz=w1200'
+];
+// NGH Gallery init handled in openModal override below
+const _origOpen = openModal;
+window.openModal = function(type) {
+  _origOpen(type);
+  if(type === 'bella-gallery') {
+    currentGallery = bellaPhotos; currentIndex = 0;
+    document.getElementById('gallery-img').src = bellaPhotos[0];
+    document.getElementById('gallery-counter').textContent = '1 / ' + bellaPhotos.length;
+    updateThumbs();
+  }
+  if(type === 'ngh-gallery') {
+    currentGallery = nghPhotos; currentIndex = 0;
+    document.getElementById('ngh-gallery-img').src = nghPhotos[0];
+    document.getElementById('ngh-gallery-counter').textContent = '1 / ' + nghPhotos.length;
+    updateNghThumbs();
+  }
+  if(type === 'legacia-gallery') {
+    currentGallery = legaciaPhotos; currentIndex = 0;
+    document.getElementById('legacia-gallery-img').src = legaciaPhotos[0];
+    document.getElementById('legacia-gallery-counter').textContent = '1 / ' + legaciaPhotos.length;
+    updateLegaciaThumbs();
+  }
+};
+<div class="modal-overlay" id="modal-ngh-gallery">
+  <div class="modal project-modal">
+    <div class="pm-header" style="background: linear-gradient(135deg, #1a6b3a, #5ec47a);">
+      <button class="pm-close" onclick="closeModal('ngh-gallery')">✕</button>
+      <h2>Northgrove Hills</h2>
+      <p>📍 Brgy. Catmon, Sta. Maria, Bulacan</p>
+      <span class="pm-award">🏆 Best Affordable Housing</span>
+      <span class="pm-award">₱3.2M – ₱4.5M</span>
+    </div>
+    <div class="pm-gallery-wrap">
+      <img id="ngh-gallery-img" class="pm-main-img" src="https://drive.google.com/thumbnail?id=110stUkx_I4IsXCzH1A_ut-QhkBqp58a_&sz=w1200" alt="Northgrove Hills"/>
+      <button class="pm-nav prev" onclick="nghGalleryNav(-1)">‹</button>
+      <button class="pm-nav next" onclick="nghGalleryNav(1)">›</button>
+      <div class="pm-counter" id="ngh-gallery-counter">1 / 12</div>
+    </div>
+    <div class="pm-thumbs">
+      <img class="ngh-thumb active" src="https://drive.google.com/thumbnail?id=110stUkx_I4IsXCzH1A_ut-QhkBqp58a_&sz=w1200" onclick="setNghPhoto(0)" alt="Flyer"/>
+      <img class="ngh-thumb"        src="https://drive.google.com/thumbnail?id=1sbQhE8gyJ1aqS53rCA-VVb7KPzv8UHqh&sz=w1200" onclick="setNghPhoto(1)" alt="Amenities 1"/>
+      <img class="ngh-thumb"        src="https://drive.google.com/thumbnail?id=1hBg69pFPK5J4O60hwqyy_7QTT10d9yr0&sz=w1200" onclick="setNghPhoto(2)" alt="Amenities 2"/>
+      <img class="ngh-thumb"        src="https://drive.google.com/thumbnail?id=1DldljM2uqMPoRIgp2AVsMss1akaAraNO&sz=w1200" onclick="setNghPhoto(3)" alt="Model 1"/>
+      <img class="ngh-thumb"        src="https://drive.google.com/thumbnail?id=1I8cZ-ewLzKi805VzOsWZPiuXMOfEgXjd&sz=w1200" onclick="setNghPhoto(4)" alt="Model 2"/>
+      <img class="ngh-thumb"        src="https://drive.google.com/thumbnail?id=1EKqv6ZTd929VCKcGci9QOrYx0fvRRyO7&sz=w1200" onclick="setNghPhoto(5)" alt="Model 3"/>
+      <img class="ngh-thumb"        src="https://drive.google.com/thumbnail?id=1VRnd6FXGTjld9a_DlhX76V7dlOloItC6&sz=w1200" onclick="setNghPhoto(6)" alt="Accessibility"/>
+      <img class="ngh-thumb"        src="https://drive.google.com/thumbnail?id=14q01yMDC0YOmI5xLyFfT6WnaRQfaHaVN&sz=w1200" onclick="setNghPhoto(7)" alt="🏆 Award"/>
+      <img class="ngh-thumb"        src="https://drive.google.com/thumbnail?id=1Gs1icg9dzDBtniqmhWlTwkMDERxOkEa1&sz=w1200" onclick="setNghPhoto(8)" alt="Update 1"/>
+      <img class="ngh-thumb"        src="https://drive.google.com/thumbnail?id=1YB9oK8azfnbzcwd-1Y5kY8i8rm0ApQ3q&sz=w1200" onclick="setNghPhoto(9)" alt="Update 2"/>
+      <img class="ngh-thumb"        src="https://drive.google.com/thumbnail?id=1BlBtBiWOflA2QuKK0FxB7ymdmp9QGtRJ&sz=w1200" onclick="setNghPhoto(10)" alt="Update 3"/>
+      <img class="ngh-thumb"        src="https://drive.google.com/thumbnail?id=1wq-MPfOVGoNrGSz_xXmqWu3Jwq4Pn39p&sz=w1200" onclick="setNghPhoto(11)" alt="✨ End Slide"/>
+    </div>
+    <div class="pm-body">
+      <div>
+        <div class="pm-section-title">📋 Features & Amenities</div>
+        <ul class="pm-features">
+          <li>Complete Finish Turnover</li>
+          <li>Secured Gated Community</li>
+          <li>1.4-Hectare Lush Tree Park</li>
+          <li>Amenities Area</li>
+          <li>Near Major Highway</li>
+          <li>Near Schools, Malls & Hospitals</li>
+          <li>Near All Daily Essentials</li>
+          <li>🏆 Best Affordable Housing Award</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pm-section-title">🏠 House Models</div>
+        <div class="pm-model">
+          <div class="pm-model-name">🏡 Available Model Units</div>
+          <div class="pm-model-desc">Single Attached · Complete finish turnover · Layout & actual photos available</div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="pm-section-title">📍 Accessibility</div>
+          <ul class="pm-features">
+            <li>Brgy. Catmon, Sta. Maria, Bulacan</li>
+            <li>Near major highway</li>
+            <li>Easy access to key areas in Bulacan</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="pm-footer">
+      <button class="pm-btn-outline" onclick="closeModal('ngh-gallery'); openModal('compute')">🧮 Compute Payment</button>
+      <button class="pm-btn-green"   onclick="closeModal('ngh-gallery'); openModal('visit')">📅 Book Free Site Visit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const nghPhotos = [
+  'https://drive.google.com/thumbnail?id=110stUkx_I4IsXCzH1A_ut-QhkBqp58a_&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1sbQhE8gyJ1aqS53rCA-VVb7KPzv8UHqh&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1hBg69pFPK5J4O60hwqyy_7QTT10d9yr0&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1DldljM2uqMPoRIgp2AVsMss1akaAraNO&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1I8cZ-ewLzKi805VzOsWZPiuXMOfEgXjd&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1EKqv6ZTd929VCKcGci9QOrYx0fvRRyO7&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1VRnd6FXGTjld9a_DlhX76V7dlOloItC6&sz=w1200',
+  'https://drive.google.com/thumbnail?id=14q01yMDC0YOmI5xLyFfT6WnaRQfaHaVN&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1Gs1icg9dzDBtniqmhWlTwkMDERxOkEa1&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1YB9oK8azfnbzcwd-1Y5kY8i8rm0ApQ3q&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1BlBtBiWOflA2QuKK0FxB7ymdmp9QGtRJ&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1wq-MPfOVGoNrGSz_xXmqWu3Jwq4Pn39p&sz=w1200'
+];
+let nghIndex = 0;
+function nghGalleryNav(dir) {
+  nghIndex = (nghIndex + dir + nghPhotos.length) % nghPhotos.length;
+  document.getElementById('ngh-gallery-img').src = nghPhotos[nghIndex];
+  document.getElementById('ngh-gallery-counter').textContent = (nghIndex+1) + ' / ' + nghPhotos.length;
+  updateNghThumbs();
+}
+function setNghPhoto(i) {
+  nghIndex = i;
+  document.getElementById('ngh-gallery-img').src = nghPhotos[i];
+  document.getElementById('ngh-gallery-counter').textContent = (i+1) + ' / ' + nghPhotos.length;
+  updateNghThumbs();
+}
+function updateNghThumbs() {
+  document.querySelectorAll('.ngh-thumb').forEach((t,i) => t.classList.toggle('active', i===nghIndex));
+}
+document.addEventListener('keydown', e => {
+  if(document.getElementById('modal-ngh-gallery') && document.getElementById('modal-ngh-gallery').classList.contains('active')) {
+    if(e.key==='ArrowLeft') nghGalleryNav(-1);
+    if(e.key==='ArrowRight') nghGalleryNav(1);
+    if(e.key==='Escape') closeModal('ngh-gallery');
+  }
+});
+</script>
+<style>
+  .ngh-thumb { width: 60px; height: 44px; object-fit: cover; border-radius: 5px; cursor: pointer; opacity: 0.55; border: 2px solid transparent; flex-shrink: 0; transition: all 0.2s; }
+  .ngh-thumb.active, .ngh-thumb:hover { opacity: 1; border-color: var(--green-light); }
+</style>
+</script>
+</body>
+</html>
+
+<!-- ===== LEGACIA GALLERY MODAL ===== -->
+<div class="modal-overlay" id="modal-legacia-gallery">
+  <div class="modal project-modal">
+    <div class="pm-header" style="background: linear-gradient(135deg, #001238, #1a4a8a 60%, #2e9952);">
+      <button class="pm-close" onclick="closeModal('legacia-gallery')">✕</button>
+      <h2>Legacia</h2>
+      <p>📍 Along Baliwag-Candaba Rd., Brgy. Hinukay & Paitan, Baliwag, Bulacan</p>
+      <span class="pm-award">🏆 Best Investment Property 2025</span>
+      <span class="pm-award">🏆 Best Housing Design 2024</span>
+      <span class="pm-award">₱3.4M – ₱5.5M</span>
+    </div>
+    <div class="pm-gallery-wrap">
+      <img id="legacia-gallery-img" class="pm-main-img" src="https://drive.google.com/thumbnail?id=1TUGyMp6ghv6YATo3EfrLT-v8iGDbEtsd&sz=w1200" alt="Legacia"/>
+      <button class="pm-nav prev" onclick="legaciaGalleryNav(-1)">‹</button>
+      <button class="pm-nav next" onclick="legaciaGalleryNav(1)">›</button>
+      <div class="pm-counter" id="legacia-gallery-counter">1 / 13</div>
+    </div>
+    <div class="pm-thumbs">
+      <img class="legacia-thumb active" src="https://drive.google.com/thumbnail?id=1TUGyMp6ghv6YATo3EfrLT-v8iGDbEtsd&sz=w1200" onclick="setLegaciaPhoto(0)" alt="Flyer"/>
+      <img class="legacia-thumb"        src="https://drive.google.com/thumbnail?id=16Pr2PV4X4hOqtLBPgZMJ64BkFlIKntVI&sz=w1200" onclick="setLegaciaPhoto(1)" alt="Amenities 1"/>
+      <img class="legacia-thumb"        src="https://drive.google.com/thumbnail?id=1V-rltoNibjrTLrCnuz9H3jNf7tTdxmeM&sz=w1200" onclick="setLegaciaPhoto(2)" alt="Amenities 2"/>
+      <img class="legacia-thumb"        src="https://drive.google.com/thumbnail?id=1ttUWO_NteiK1K14tNfwVNVktHXGveKvC&sz=w1200" onclick="setLegaciaPhoto(3)" alt="Model 1"/>
+      <img class="legacia-thumb"        src="https://drive.google.com/thumbnail?id=1SyMlhyewdneGbO4p8PNfkukdG1KxSZOn&sz=w1200" onclick="setLegaciaPhoto(4)" alt="Model 2"/>
+      <img class="legacia-thumb"        src="https://drive.google.com/thumbnail?id=1zfXasUufZZ2sGtObinYeBWmX0Y2aSxfI&sz=w1200" onclick="setLegaciaPhoto(5)" alt="Model 3"/>
+      <img class="legacia-thumb"        src="https://drive.google.com/thumbnail?id=1BW7RgZ_g_O80Sa11yrpJLQoekKxDdNTk&sz=w1200" onclick="setLegaciaPhoto(6)" alt="Near Legacia"/>
+      <img class="legacia-thumb"        src="https://drive.google.com/thumbnail?id=1U7bwinHh2COUqLI-NYiv5I0vZOCT9uTF&sz=w1200" onclick="setLegaciaPhoto(7)" alt="🏆 Award 1"/>
+      <img class="legacia-thumb"        src="https://drive.google.com/thumbnail?id=1NaO0yJXvpb_1gK_s_R9pF-yyimUxv0al&sz=w1200" onclick="setLegaciaPhoto(8)" alt="🏆 Award 2"/>
+      <img class="legacia-thumb"        src="https://drive.google.com/thumbnail?id=1s4faDjSuX0OrxBlGC4FVQPMWhPg_BlEQ&sz=w1200" onclick="setLegaciaPhoto(9)" alt="Update 1"/>
+      <img class="legacia-thumb"        src="https://drive.google.com/thumbnail?id=10jyI8vqszD_zdg5cw8dNrjOulJpXRe1p&sz=w1200" onclick="setLegaciaPhoto(10)" alt="Update 2"/>
+      <img class="legacia-thumb"        src="https://drive.google.com/thumbnail?id=1QLTQV2UYTF0MMh872tNx7ZyOyTJjs6Mu&sz=w1200" onclick="setLegaciaPhoto(11)" alt="Update 3"/>
+      <img class="legacia-thumb"        src="https://drive.google.com/thumbnail?id=1wJCI3AaALgbXa9b-LcFPvhCUWShJe0Sm&sz=w1200" onclick="setLegaciaPhoto(12)" alt="✨ End Slide"/>
+    </div>
+    <div class="pm-body">
+      <div>
+        <div class="pm-section-title">📋 Features & Amenities</div>
+        <ul class="pm-features">
+          <li>Complete Finish Turnover</li>
+          <li>Secured Gated Community</li>
+          <li>Amenities Area</li>
+          <li>Near Major Highway</li>
+          <li>Near Schools, Malls & Hospitals</li>
+          <li>Near All Daily Essentials</li>
+          <li>🏆 Best Investment Property 2025</li>
+          <li>🏆 Best Investment Value 2024</li>
+          <li>🏆 Best Housing Design</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pm-section-title">🏠 House Models</div>
+        <div class="pm-model">
+          <div class="pm-model-name">🏡 Available Model Units</div>
+          <div class="pm-model-desc">Single Attached · Complete finish turnover · Layout & actual photos available</div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="pm-section-title">📍 Accessibility</div>
+          <ul class="pm-features">
+            <li>Along Baliwag-Candaba Rd.</li>
+            <li>Brgy. Hinukay & Paitan, Baliwag, Bulacan</li>
+            <li>Near major highway & key roads</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="pm-footer">
+      <button class="pm-btn-outline" onclick="closeModal('legacia-gallery'); openModal('compute')">🧮 Compute Payment</button>
+      <button class="pm-btn-green"   onclick="closeModal('legacia-gallery'); openModal('visit')">📅 Book Free Site Visit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const legaciaPhotos = [
+  'https://drive.google.com/thumbnail?id=1TUGyMp6ghv6YATo3EfrLT-v8iGDbEtsd&sz=w1200',
+  'https://drive.google.com/thumbnail?id=16Pr2PV4X4hOqtLBPgZMJ64BkFlIKntVI&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1V-rltoNibjrTLrCnuz9H3jNf7tTdxmeM&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1ttUWO_NteiK1K14tNfwVNVktHXGveKvC&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1SyMlhyewdneGbO4p8PNfkukdG1KxSZOn&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1zfXasUufZZ2sGtObinYeBWmX0Y2aSxfI&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1BW7RgZ_g_O80Sa11yrpJLQoekKxDdNTk&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1U7bwinHh2COUqLI-NYiv5I0vZOCT9uTF&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1NaO0yJXvpb_1gK_s_R9pF-yyimUxv0al&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1s4faDjSuX0OrxBlGC4FVQPMWhPg_BlEQ&sz=w1200',
+  'https://drive.google.com/thumbnail?id=10jyI8vqszD_zdg5cw8dNrjOulJpXRe1p&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1QLTQV2UYTF0MMh872tNx7ZyOyTJjs6Mu&sz=w1200',
+  'https://drive.google.com/thumbnail?id=1wJCI3AaALgbXa9b-LcFPvhCUWShJe0Sm&sz=w1200'
+];
+let legaciaIndex = 0;
+function legaciaGalleryNav(dir) {
+  legaciaIndex = (legaciaIndex + dir + legaciaPhotos.length) % legaciaPhotos.length;
+  document.getElementById('legacia-gallery-img').src = legaciaPhotos[legaciaIndex];
+  document.getElementById('legacia-gallery-counter').textContent = (legaciaIndex+1) + ' / ' + legaciaPhotos.length;
+  updateLegaciaThumbs();
+}
+function setLegaciaPhoto(i) {
+  legaciaIndex = i;
+  document.getElementById('legacia-gallery-img').src = legaciaPhotos[i];
+  document.getElementById('legacia-gallery-counter').textContent = (i+1) + ' / ' + legaciaPhotos.length;
+  updateLegaciaThumbs();
+}
+function updateLegaciaThumbs() {
+  document.querySelectorAll('.legacia-thumb').forEach((t,i) => t.classList.toggle('active', i===legaciaIndex));
+}
+document.addEventListener('keydown', e => {
+  if(document.getElementById('modal-legacia-gallery') && document.getElementById('modal-legacia-gallery').classList.contains('active')) {
+    if(e.key==='ArrowLeft') legaciaGalleryNav(-1);
+    if(e.key==='ArrowRight') legaciaGalleryNav(1);
+    if(e.key==='Escape') closeModal('legacia-gallery');
+  }
+});
+</script>
+<style>
+  .legacia-thumb { width: 60px; height: 44px; object-fit: cover; border-radius: 5px; cursor: pointer; opacity: 0.55; border: 2px solid transparent; flex-shrink: 0; transition: all 0.2s; }
+  .legacia-thumb.active, .legacia-thumb:hover { opacity: 1; border-color: var(--green-light); }
+</style>
+</body>
+</html>
